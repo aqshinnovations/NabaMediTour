@@ -41,16 +41,16 @@ const HospitalDoctorCard = ({
 
       <Box sx={{ p: 2 }}>
         <Typography
-          variant="body2"
+          variant="body1"
           sx={{
-            fontWeight: 600,
+            fontWeight: 700,
             mb: 0.5,
           }}
         >
           {name}
         </Typography>
 
-        <Typography variant="body2" color="text.secondary">
+        <Typography variant="body1" color="text.secondary" sx={{ fontSize: "0.95rem" }}>
           {specialization}
         </Typography>
       </Box>

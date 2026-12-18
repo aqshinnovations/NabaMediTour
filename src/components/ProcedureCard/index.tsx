@@ -27,7 +27,7 @@ const ProcedureCard = ({ image, name, description }: ProcedureCardProps) => {
 
       <CardContent sx={{ p: 1.5 }}>
         <Typography
-          variant="body2"
+          variant="body1"
           fontWeight={700}
           sx={{
             display: "-webkit-box",
@@ -40,7 +40,7 @@ const ProcedureCard = ({ image, name, description }: ProcedureCardProps) => {
         </Typography>
 
         <Typography
-          variant="caption"
+          variant="body2"
           color="text.secondary"
           sx={{
             mt: 0.5,
@@ -48,6 +48,7 @@ const ProcedureCard = ({ image, name, description }: ProcedureCardProps) => {
             WebkitLineClamp: 5,
             WebkitBoxOrient: "vertical",
             overflow: "hidden",
+            fontSize: "0.95rem"
           }}
         >
           {description}

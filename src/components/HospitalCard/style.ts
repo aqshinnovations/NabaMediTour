@@ -60,7 +60,7 @@ export const styles = {
 
   hospitalDescription: {
     color: "#475569",
-    fontSize: "0.875rem",
+    fontSize: "1rem",
     lineHeight: 1.5,
     margin: 0,
     mt: 1.5,

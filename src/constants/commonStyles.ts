@@ -50,7 +50,7 @@ export const commonStyles = {
   sectionLabel: {
     marginBottom: spacing.md,
     color: colors.gray,
-    fontSize: fontSizes.md,
-    fontWeight: fontWeights.bold,
+    fontSize: fontSizes.lg,
+    fontWeight: fontWeights.black,
   },
 };

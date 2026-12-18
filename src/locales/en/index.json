@@ -57,7 +57,7 @@
 
     "getInTouch": "Get in Touch",
     "address": "New Delhi, India",
-    "phone": "+91 98915 67245",
+    "phone": "+91 89204 65154",
     "email": "nabameditour@gmail.com",
 
     "copyright": "© 2026 Naba Medi Tour. All rights reserved.",
@@ -106,7 +106,8 @@
     "facilities": "Facilities",
     "specialties": "Specialties",
     "procedures": "Procedures",
-    "ourDoctors": "Our Doctors"
+    "ourDoctors": "Our Doctors",
+    "whyChoose": "Why Choose"
   },
   "blogs": {
     "title": "Our Blogs",
@@ -130,14 +131,14 @@
   "somethingWentWrong": "Something went wrong. Please try again.",
   "contact": {
     "callUs": "Call Us",
-    "phone": "+91 98915 67245",
-    "workingHours": "Mon - Fri, 9am - 6pm EST",
+    "phone": "+91 89204 65154",
+    "workingHours": "Mon - Fri, 9am - 6pm",
     "emailUs": "Email Us",
     "email": "nabameditour@gmail.com",
     "emailResponse": "We reply within 24 hours",
     "visitUs": "Visit Us",
     "city": "New Delhi",
-    "country": "India, 10025",
+    "country": "India, 110025",
     "title": "Tell Us About Your Health",
     "requiredNote": "All fields marked with * are required.",
     "fullName": "Full Name *",

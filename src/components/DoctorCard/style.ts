@@ -7,7 +7,7 @@ export const styles = {
     transition: "0.3s",
     cursor: "pointer",
     width: "250px",
-    mb: "20px",
+    margin: "0 auto 20px auto", // Centering the card
     "&:hover": {
       transform: "translateY(-5px)",
       boxShadow: "0px 10px 25px rgba(0,0,0,0.12)",
@@ -56,6 +56,7 @@ export const styles = {
   },
   about: {
     fontSize: "1rem",
+    lineHeight: 1.3,
   },
 
   link: {

@@ -14,7 +14,7 @@ body {
 
 /* Arabic */
 html[dir="rtl"] body {
-  font-size: 105%;
+  font-size: 110%; /* Keeping a slight multiplier if needed, but primary scaling is in theme.ts */
 }
 
 html[dir="rtl"] {

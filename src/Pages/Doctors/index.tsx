@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Autocomplete, Box, Grid, TextField } from "@mui/material";
+import { Autocomplete, Box, TextField } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
@@ -116,30 +116,22 @@ const Doctors = () => {
         ) : doctorList.length === 0 ? (
           <NoDataFound message={t("doctors.noDoctor")} />
         ) : (
-          <Grid container spacing={1} sx={styles.grid}>
+          <Box sx={styles.grid}>
             {doctorList.map((doctor) => (
-              <Grid
+              <DoctorCard
                 key={doctor.id}
-                size={{
-                  xs: 6,
-                  sm: 4,
-                  md: 3,
-                }}
-              >
-                <DoctorCard
-                  id={doctor.id}
-                  image={doctor.image}
-                  name={isArabic ? doctor.name_ar : doctor.name_en}
-                  category={isArabic ? doctor.position_ar : doctor.position_en}
-                  experience={
-                    isArabic ? doctor.experience_ar : doctor.experience_en
-                  }
-                  about={isArabic ? doctor.about_ar : doctor.about_en}
-                  onViewProfile={() => handleViewProfile(doctor.id)}
-                />
-              </Grid>
+                id={doctor.id}
+                image={doctor.image}
+                name={isArabic ? doctor.name_ar : doctor.name_en}
+                category={isArabic ? doctor.position_ar : doctor.position_en}
+                experience={
+                  isArabic ? doctor.experience_ar : doctor.experience_en
+                }
+                about={isArabic ? doctor.about_ar : doctor.about_en}
+                onViewProfile={() => handleViewProfile(doctor.id)}
+              />
             ))}
-          </Grid>
+          </Box>
         )}
       </Box>
 

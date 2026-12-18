@@ -57,7 +57,7 @@
 
     "getInTouch": "تواصل معنا",
     "address": "نيودلهي، الهند",
-    "phone": "+91 98915 67245",
+    "phone": "+٩١ ٨٩٢٠٤ ٦٥١٥٤",
     "email": "nabameditour@gmail.com",
 
     "copyright": "© 2026 نابا ميدي تور. جميع الحقوق محفوظة.",
@@ -106,7 +106,8 @@
     "facilities": "المرافق",
     "specialties": "التخصصات",
     "procedures": "الإجراءات الطبية",
-    "ourDoctors": "أطباؤنا"
+    "ourDoctors": "أطباؤنا",
+    "whyChoose": "لماذا تختارنا"
   },
   "blogs": {
     "title": "مدوناتنا",
@@ -131,13 +132,13 @@
   "contact": {
     "callUs": "اتصل بنا",
     "phone": "+٩١ ٩٨٩١٥ ٦٧٢٤٥",
-    "workingHours": "الإثنين - الجمعة، 9 صباحًا - 6 مساءً بتوقيت EST",
+    "workingHours": "الإثنين - الجمعة، 9 صباحًا - 6 مساءً",
     "emailUs": "راسلنا عبر البريد الإلكتروني",
     "email": "nabameditour@gmail.com",
     "emailResponse": "نرد خلال 24 ساعة",
     "visitUs": "قم بزيارتنا",
     "city": "نيودلهي",
-    "country": "الهند، 10025",
+    "country": "الهند، ١١٠٠٢٥",
     "title": "أخبرنا عن حالتك الصحية",
     "requiredNote": "جميع الحقول التي تحتوي على * مطلوبة.",
     "fullName": "الاسم الكامل *",

@@ -55,13 +55,11 @@ export const styles = {
   description: {
     color: colors.secondary,
     fontSize: fontSizes.md,
-    lineHeight: 1.7,
 
     display: "-webkit-box",
     WebkitLineClamp: 3,
     WebkitBoxOrient: "vertical",
     overflow: "hidden",
-    minHeight: 82,
   },
 
   link: {

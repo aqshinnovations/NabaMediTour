@@ -31,7 +31,7 @@ export const styles = {
   },
 
   backIcon: {
-    fontSize: fontSizes.md,
+    fontSize: fontSizes.base,
     color: colors.white,
   },
 
@@ -69,7 +69,7 @@ export const styles = {
   body: {
     maxWidth: "1200px",
     margin: "0 auto",
-    padding: spacing.xl,
+    padding: "0 16px",
   },
 
   sectionTitle: {
@@ -78,7 +78,100 @@ export const styles = {
 
   about: {
     marginBottom: spacing.xl,
-    lineHeight: 1.8,
+    lineHeight: 1.3,
+    padding: "0 16px",
+  },
+
+  // HTML content styling for rich text editor output
+  htmlContent: {
+    // Headings
+    "& h1, & h2, & h3, & h4, & h5, & h6": {
+      fontWeight: 700,
+      lineHeight: 1.4,
+      marginTop: spacing.lg,
+      marginBottom: spacing.md,
+      color: colors.textPrimary,
+    },
+    "& h1": { fontSize: fontSizes.xl },
+    "& h2": { fontSize: fontSizes.lg },
+    "& h3": { fontSize: fontSizes.md },
+    "& h4": { fontSize: fontSizes.base },
+    "& h5, & h6": { fontSize: fontSizes.sm },
+
+    // Paragraphs
+    "& p": {
+      marginBottom: spacing.md,
+      lineHeight: 1.3,
+      color: colors.textPrimary,
+      fontSize: fontSizes.base,
+    },
+
+    // Bold text
+    "& strong, & b": {
+      fontWeight: 700,
+      color: colors.textPrimary,
+    },
+
+    // Lists
+    "& ul, & ol": {
+      marginBottom: spacing.md,
+      paddingLeft: spacing.xl,
+      lineHeight: 1.3,
+    },
+    "& li": {
+      marginBottom: spacing.xs,
+      fontSize: fontSizes.base,
+      color: colors.textPrimary,
+    },
+    "& ul": {
+      listStyleType: "disc",
+    },
+    "& ol": {
+      listStyleType: "decimal",
+    },
+
+    // Nested lists
+    "& ul ul, & ol ol, & ul ol, & ol ul": {
+      marginTop: spacing.xs,
+      marginBottom: spacing.xs,
+    },
+
+    // Links
+    "& a": {
+      color: colors.primary,
+      textDecoration: "underline",
+    },
+
+    // Blockquotes
+    "& blockquote": {
+      borderLeft: `4px solid ${colors.primary}`,
+      paddingLeft: spacing.md,
+      marginLeft: 0,
+      marginRight: 0,
+      marginBottom: spacing.md,
+      fontStyle: "italic",
+      color: colors.textSecondary,
+    },
+
+    // Code
+    "& code": {
+      backgroundColor: colors.background,
+      padding: "2px 6px",
+      borderRadius: "4px",
+      fontFamily: "monospace",
+      fontSize: fontSizes.sm,
+    },
+    "& pre": {
+      backgroundColor: colors.background,
+      padding: spacing.md,
+      borderRadius: "8px",
+      overflowX: "auto",
+      marginBottom: spacing.md,
+    },
+    "& pre code": {
+      backgroundColor: "transparent",
+      padding: 0,
+    },
   },
 
   infoItem: {
@@ -94,7 +187,7 @@ export const styles = {
 
   gallery: {
     backgroundColor: colors.iceBlue,
-    padding: spacing.md,
+    padding: `${spacing.md} 16px`,
     margin: 0,
   },
 
@@ -106,6 +199,7 @@ export const styles = {
     display: "grid",
     gridTemplateColumns: "repeat(4, 1fr)",
     gap: spacing.md,
+    padding: "0 16px",
 
     "@media (max-width: 900px)": {
       gridTemplateColumns: "repeat(3, 1fr)",
@@ -121,6 +215,12 @@ export const styles = {
     borderRadius: "8px",
     boxShadow: "0 2px 8px rgba(0, 0, 0, 0.15)",
     cursor: "pointer",
+  },
+
+  contentWrapper: {
+    maxWidth: "1200px",
+    margin: "0 auto",
+    padding: "0 16px",
   },
 
   galleryImage: {

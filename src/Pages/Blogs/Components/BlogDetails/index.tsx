@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 
 import IMCBox from "../../../../components/IMCBox";
 import IMCTypography from "../../../../components/IMCTypography";
+import ContactCTA from "../../../../components/ContactCTA";
 
 import { colors } from "../../../../styles/colors";
 import { fontSizes } from "../../../../styles/fontSizes";
@@ -72,83 +73,85 @@ const BlogDetails = () => {
   const isArabic = blog.language === "ar";
   const isAppArabic = i18n.language === "ar";
   return (
-    <IMCBox
-      style={{
-        ...styles.container,
-        flexDirection: isAppArabic ? "row" : "row-reverse",
-        alignSelf: isAppArabic ? " flex-end" : "flex-end",
-      }}
-    >
-      {/* Back */}
+    <>
       <IMCBox
-        onClick={() => navigate("/blogs")}
         style={{
-          ...styles.backButton,
-          flexDirection: isArabic ? "row-reverse" : "row",
+          ...styles.container,
+          flexDirection: isAppArabic ? "row" : "row-reverse",
+          alignSelf: isAppArabic ? " flex-end" : "flex-end",
         }}
       >
-        {isAppArabic ? (
-          <ArrowForwardIcon fontSize="small" sx={{ color: colors.primary }} />
-        ) : (
-          <ArrowBackIcon fontSize="small" sx={{ color: colors.primary }} />
-        )}
+        {/* Back */}
+        <IMCBox
+          onClick={() => navigate("/blogs")}
+          style={{
+            ...styles.backButton,
+            flexDirection: isArabic ? "row-reverse" : "row",
+          }}
+        >
+          {isAppArabic ? (
+            <ArrowForwardIcon fontSize="small" sx={{ color: colors.primary }} />
+          ) : (
+            <ArrowBackIcon fontSize="small" sx={{ color: colors.primary }} />
+          )}
 
-        <IMCTypography color={colors.primary}>
-          {t("blogDetails.backToBlogs")}
+          <IMCTypography color={colors.primary}>
+            {t("blogDetails.backToBlogs")}
+          </IMCTypography>
+        </IMCBox>
+
+        {/* Cover Image */}
+        <img src={blog.cover_image} alt={blog.title} style={styles.image} />
+
+        {/* Meta */}
+        <IMCBox
+          style={{
+            ...styles.metaContainer,
+            flexDirection: isArabic ? "row-reverse" : "row",
+          }}
+        >
+          <IMCBox style={styles.metaItem}>
+            <PersonOutlineIcon fontSize="small" />
+
+            <IMCTypography color={colors.textSecondary}>
+              {blog.author}
+            </IMCTypography>
+          </IMCBox>
+
+          <IMCBox style={styles.metaItem}>
+            <CalendarTodayOutlinedIcon fontSize="small" />
+
+            <IMCTypography color={colors.textSecondary}>
+              {blog.created_at}
+            </IMCTypography>
+          </IMCBox>
+        </IMCBox>
+
+        {/* Title */}
+        <IMCTypography
+          variant="h3"
+          size={fontSizes.xxl}
+          weight={fontWeights.bold}
+          style={{
+            ...styles.title,
+            textAlign: isArabic ? "right" : "left",
+          }}
+        >
+          {blog.title}
         </IMCTypography>
+
+        {/* Content */}
+        <div
+          style={{
+            ...styles.content,
+            direction: isArabic ? "rtl" : "ltr",
+            textAlign: isArabic ? "right" : "left",
+          }}
+          dangerouslySetInnerHTML={{ __html: blog.content }}
+        />
       </IMCBox>
-
-      {/* Cover Image */}
-      <img src={blog.cover_image} alt={blog.title} style={styles.image} />
-
-      {/* Meta */}
-      <IMCBox
-        style={{
-          ...styles.metaContainer,
-          flexDirection: isArabic ? "row-reverse" : "row",
-        }}
-      >
-        <IMCBox style={styles.metaItem}>
-          <PersonOutlineIcon fontSize="small" />
-
-          <IMCTypography color={colors.textSecondary}>
-            {blog.author}
-          </IMCTypography>
-        </IMCBox>
-
-        <IMCBox style={styles.metaItem}>
-          <CalendarTodayOutlinedIcon fontSize="small" />
-
-          <IMCTypography color={colors.textSecondary}>
-            {blog.created_at}
-          </IMCTypography>
-        </IMCBox>
-      </IMCBox>
-
-      {/* Title */}
-      <IMCTypography
-        variant="h3"
-        size={fontSizes.xxl}
-        weight={fontWeights.bold}
-        style={{
-          ...styles.title,
-          textAlign: isArabic ? "right" : "left",
-        }}
-      >
-        {blog.title}
-      </IMCTypography>
-
-      {/* Content */}
-      <IMCTypography
-        style={{
-          ...styles.content,
-          direction: isArabic ? "rtl" : "ltr",
-          textAlign: isArabic ? "right" : "left",
-        }}
-      >
-        {blog.content}
-      </IMCTypography>
-    </IMCBox>
+      <ContactCTA />
+    </>
   );
 };
 

@@ -88,55 +88,23 @@ const HospitalDetails = () => {
       {/* Hospital Hero */}
 
       <Box sx={styles.heroContainer}>
-        <Box sx={styles.heroGrid}>
-          <Box sx={styles.imageGallery}>
-            {/* Big selected image */}
-            <Box
-              component="img"
-              src={selectedImage}
-              alt={hospitalName}
-              sx={styles.mainHospitalImage}
-            />
-
-            {/* Small thumbnails */}
-            <Box sx={styles.thumbnailContainer}>
-              {hospital.images?.map((image) => (
-                <Box
-                  key={image.id}
-                  component="img"
-                  src={image.image}
-                  alt={hospitalName}
-                  onClick={() => setSelectedImage(image.image)}
-                  sx={[
-                    styles.thumbnailImage,
-                    selectedImage === image.image && styles.activeThumbnail,
-                  ]}
-                />
-              ))}
-            </Box>
-          </Box>
-
-          <Box sx={styles.hospitalInfo}>
+        {/* Header section with separate rows */}
+        <Box sx={{ mb: 4, color: colors.white }}>
+          {/* Row 1: All Hospitals (Left) */}
+          <Box sx={{ mb: 2, display: "flex", justifyContent: "flex-start" }}>
             <IMCBox
               onClick={() => navigate("/hospitals")}
-              style={backButtonStyle}
+              style={{ ...backButtonStyle, margin: 0 }}
             >
               {isArabic ? (
                 <ArrowForwardIcon
-                  sx={{
-                    fontSize: fontSizes.md,
-                    color: colors.white,
-                  }}
+                  sx={{ fontSize: fontSizes.md, color: colors.white }}
                 />
               ) : (
                 <ArrowBackIcon
-                  sx={{
-                    fontSize: fontSizes.md,
-                    color: colors.white,
-                  }}
+                  sx={{ fontSize: fontSizes.md, color: colors.white }}
                 />
               )}
-
               <IMCTypography
                 variant="body"
                 size={fontSizes.md}
@@ -146,39 +114,76 @@ const HospitalDetails = () => {
                 {t("hospitalDetails.allHospitals")}
               </IMCTypography>
             </IMCBox>
+          </Box>
 
+          {/* Row 2: Hospital Name */}
+          <Box sx={{ mb: 2, textAlign: "center" }}>
             <Typography variant="h2" sx={styles.hospitalTitle}>
               {hospitalName}
             </Typography>
+          </Box>
 
-            <Box sx={styles.location}>
-              <FiMapPin color={colors.white} />
-              <Typography style={{ color: colors.white }}>
-                {hospitalLocation}
-              </Typography>
-            </Box>
-
-            {/* Government Scheme Logos */}
-            {hospital.government_scheme_logos?.length > 0 && (
-              <Box sx={styles.governmentLogos}>
-                {hospital.government_scheme_logos.map((logo) => (
-                  <Box
-                    key={logo.id}
-                    component="img"
-                    src={logo.image}
-                    alt="Government scheme"
-                    sx={styles.governmentLogo}
-                  />
-                ))}
+          {/* Row 3: Location (start) and Government Logos (end) */}
+          <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", maxWidth: 1200, mx: "auto" }}>
+            {hospital.government_scheme_logos?.length > 0 ? (
+              <>
+                <Box sx={{ display: "flex", alignItems: "center", gap: 1, color: colors.white }}>
+                  <FiMapPin />
+                  <Typography>{hospitalLocation}</Typography>
+                </Box>
+                <Box sx={styles.governmentLogos}>
+                  {hospital.government_scheme_logos.map((logo) => (
+                    <Box
+                      key={logo.id}
+                      component="img"
+                      src={logo.image}
+                      alt="Government scheme"
+                      sx={styles.governmentLogo}
+                    />
+                  ))}
+                </Box>
+              </>
+            ) : (
+              <Box sx={{ display: "flex", alignItems: "center", gap: 1, color: colors.white }}>
+                <FiMapPin />
+                <Typography>{hospitalLocation}</Typography>
               </Box>
             )}
+          </Box>
+        </Box>
+
+        {/* Image section below */}
+        <Box sx={styles.imageGallery}>
+          <Box
+            component="img"
+            src={selectedImage}
+            alt={hospitalName}
+            sx={styles.mainHospitalImage}
+          />
+          <Box sx={styles.thumbnailContainer}>
+            {hospital.images?.map((image) => (
+              <Box
+                key={image.id}
+                component="img"
+                src={image.image}
+                alt={hospitalName}
+                onClick={() => setSelectedImage(image.image)}
+                sx={[
+                  styles.thumbnailImage,
+                  selectedImage === image.image && styles.activeThumbnail,
+                ]}
+              />
+            ))}
           </Box>
         </Box>
       </Box>
       <Box sx={styles.alignCenter}>
         {/* Hospital Information */}
         <Box sx={styles.content}>
-          <Typography sx={styles.description}>{hospitalDescription}</Typography>
+          <div
+            style={{ marginBottom: "32px", maxWidth: "100%", overflowWrap: "break-word" }}
+            dangerouslySetInnerHTML={{ __html: hospitalDescription }}
+          />
 
           <Box sx={styles.grid}>
             {/* Facilities */}
@@ -192,7 +197,13 @@ const HospitalDetails = () => {
                   <Box key={facility.id} sx={styles.facilityItem}>
                     <CheckCircleOutlineIcon sx={styles.facilityCheckIcon} />
 
-                    <Typography sx={styles.facility}>
+                    <Typography
+                      sx={{
+                        ...styles.facility,
+                        fontSize: fontSizes.base,
+                        fontWeight: 500,
+                      }}
+                    >
                       {isArabic ? facility.name_ar : facility.name_en}
                     </Typography>
                   </Box>
@@ -218,7 +229,12 @@ const HospitalDetails = () => {
                           ? specialization.name_ar
                           : specialization.name_en
                       }
-                      sx={styles.chip}
+                      sx={{
+                        ...styles.chip,
+                        fontSize: fontSizes.base,
+                        py: 2,
+                        px: 1,
+                      }}
                     />
                   ))}
                 </Box>
@@ -232,7 +248,7 @@ const HospitalDetails = () => {
       {/* Procedures */}
       <Box sx={styles.proceduresSection}>
         <Typography sx={commonStyles.sectionTitle}>
-          {t("hospitalDetails.procedures")}
+          {t("hospitalDetails.whyChoose")} {hospitalName}
         </Typography>
 
         {hospital.procedures.length > 0 ? (

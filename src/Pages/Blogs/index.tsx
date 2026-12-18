@@ -3,6 +3,7 @@ import { Grid } from "@mui/material";
 import IMCBox from "../../components/IMCBox";
 import BlogCard from "../../components/BlogCard";
 import PageHero from "../../components/PageHero";
+import ContactCTA from "../../components/ContactCTA";
 
 import { styles } from "./styles";
 import { useTranslation } from "react-i18next";
@@ -63,6 +64,8 @@ const Blogs = () => {
           ))}
         </Grid>
       </IMCBox>
+
+      <ContactCTA />
     </>
   );
 };

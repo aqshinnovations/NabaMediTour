@@ -15,6 +15,8 @@ export const styles: Record<string, SystemStyleObject<Theme>> = {
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
+    width: "100%",
+    boxSizing: "border-box",
   },
   heroGrid: {
     display: "grid",
@@ -76,10 +78,24 @@ export const styles: Record<string, SystemStyleObject<Theme>> = {
 
   mainHospitalImage: {
     width: "100%",
-    height: "420px",
-    objectFit: "cover",
-    borderRadius: "12px",
+    maxWidth: "100%",
+    height: {
+      xs: 250,
+      sm: 350,
+      md: "auto",
+      lg: 500,
+    },
+    maxHeight: {
+      xs: 200,
+      sm: 400,
+      md: 500,
+      lg: "auto",
+    },
+    objectFit: "contain",
+    objectPosition: "center",
+    borderRadius: "16px",
     display: "block",
+    boxShadow: "0px 8px 24px rgba(0, 0, 0, 0.15)",
   },
 
   thumbnailContainer: {
@@ -92,11 +108,12 @@ export const styles: Record<string, SystemStyleObject<Theme>> = {
     width: "90px",
     height: "70px",
     objectFit: "cover",
-    borderRadius: "8px",
+    borderRadius: "12px",
     cursor: "pointer",
     flexShrink: 0,
     border: "2px solid transparent",
     transition: "all 0.2s ease",
+    boxShadow: "0px 4px 12px rgba(0, 0, 0, 0.1)",
 
     "&:hover": {
       opacity: 0.8,
@@ -108,9 +125,12 @@ export const styles: Record<string, SystemStyleObject<Theme>> = {
     borderColor: "primary.main",
   },
   content: {
-    px: spacing.xxxl,
+    px: spacing.lg,
     py: 4,
     maxWidth: "1200px",
+    width: "100%",
+    boxSizing: "border-box",
+    overflow: "hidden",
   },
 
   description: {

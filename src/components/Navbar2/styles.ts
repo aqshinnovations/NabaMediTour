@@ -24,7 +24,7 @@ export const logoContainer = {
   alignItems: "center",
   gap: 1.5,
   fontWeight: 700,
-  fontSize: 24,
+  fontSize: 26,
 };
 
 export const desktopMenu = {
@@ -43,6 +43,7 @@ export const navButton = {
   color: "#374151",
   textTransform: "none",
   fontWeight: 500,
+  fontSize: 16,
 
   "&:hover": {
     bgcolor: colors.white,

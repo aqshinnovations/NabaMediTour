@@ -74,20 +74,19 @@ const ServiceCard = ({
           {title}
         </Typography>
 
-        <Typography
-          sx={{
+        <div
+          style={{
             color: "#5E6E82",
             lineHeight: 1.8,
-            mb: 3,
+            marginBottom: "24px",
             display: "-webkit-box",
             overflow: "hidden",
             WebkitLineClamp: 7,
             WebkitBoxOrient: "vertical",
             flexGrow: 1,
           }}
-        >
-          {description}
-        </Typography>
+          dangerouslySetInnerHTML={{ __html: description }}
+        />
       </CardContent>
     </Card>
   );

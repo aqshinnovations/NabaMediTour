@@ -1,4 +1,5 @@
 import PageHero from "../../components/PageHero";
+import ContactCTA from "../../components/ContactCTA";
 
 import { Grid } from "@mui/material";
 import ServiceCard from "../../components/ServiceCard";
@@ -70,6 +71,8 @@ const Services = () => {
           ))}
         </Grid>
       </IMCBox>
+
+      <ContactCTA />
     </>
   );
 };

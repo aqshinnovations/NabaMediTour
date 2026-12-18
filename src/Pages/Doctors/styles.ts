@@ -26,12 +26,17 @@ export const styles = {
   },
 
   grid: {
-    maxWidth: "1200px",
+    maxWidth: "1400px",
     mx: "auto",
-
-    px: {
-      xs: spacing.none,
-      md: spacing.none,
+    display: "flex",
+    flexWrap: "wrap",
+    justifyContent: "center",
+    alignItems: "stretch",
+    gap: "24px",
+    px: 2,
+    "& > *": {
+      flex: "0 0 auto",
+      margin: 0,
     },
   },
   categoryDropdown: {

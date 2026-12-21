@@ -152,11 +152,13 @@ const DoctorsDetails = () => {
           >
             <div
               className="doctor-about-content"
-              style={{
-                wordWrap: "break-word",
-                overflowWrap: "anywhere",
-                whiteSpace: "normal",
-              } as React.CSSProperties}
+              style={
+                {
+                  wordWrap: "break-word",
+                  overflowWrap: "anywhere",
+                  whiteSpace: "normal",
+                } as React.CSSProperties
+              }
               dangerouslySetInnerHTML={{
                 __html: isArabic ? doctor.about_ar : doctor.about_en,
               }}
@@ -164,8 +166,9 @@ const DoctorsDetails = () => {
           </IMCBox>
 
           {/* Apply HTML content styling globally via style tag */}
-          <style dangerouslySetInnerHTML={{
-            __html: `
+          <style
+            dangerouslySetInnerHTML={{
+              __html: `
               .doctor-about-content h1,
               .doctor-about-content h2,
               .doctor-about-content h3,
@@ -253,8 +256,9 @@ const DoctorsDetails = () => {
                 background-color: transparent;
                 padding: 0;
               }
-            `
-          }} />
+            `,
+            }}
+          />
 
           <Grid container spacing={4}>
             {/* Qualifications */}
@@ -332,33 +336,30 @@ const DoctorsDetails = () => {
 
             {/* Specializations */}
           </Grid>
+
+          {/* Gallery */}
+          <IMCTypography variant="h3" style={commonStyles.sectionTitle}>
+            {t("doctorsDetails.gallery")}
+          </IMCTypography>
+
+          {doctor.images?.length > 0 ? (
+            <IMCBox style={styles.galleryGrid}>
+              {doctor.images.map((img) => (
+                <IMCBox key={img.id} style={styles.galleryItem}>
+                  <img
+                    src={img.image}
+                    alt={`Gallery ${img.id}`}
+                    style={styles.galleryImage}
+                  />
+                </IMCBox>
+              ))}
+            </IMCBox>
+          ) : (
+            <NoDataFound message={t("noData")} />
+          )}
         </IMCBox>
+        <ContactCTA />
       </IMCBox>
-
-      {/* Gallery */}
-      <IMCBox style={styles.gallery}>
-        <IMCTypography variant="h3" style={commonStyles.sectionTitle}>
-          {t("doctorsDetails.gallery")}
-        </IMCTypography>
-
-        {doctor.images?.length > 0 ? (
-          <IMCBox style={styles.galleryGrid}>
-            {doctor.images.map((img) => (
-              <IMCBox key={img.id} style={styles.galleryItem}>
-                <img
-                  src={img.image}
-                  alt={`Gallery ${img.id}`}
-                  style={styles.galleryImage}
-                />
-              </IMCBox>
-            ))}
-          </IMCBox>
-        ) : (
-          <NoDataFound message={t("noData")} />
-        )}
-      </IMCBox>
-
-      <ContactCTA />
     </>
   );
 };

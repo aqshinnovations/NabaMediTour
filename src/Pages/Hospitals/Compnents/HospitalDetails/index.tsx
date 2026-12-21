@@ -243,54 +243,51 @@ const HospitalDetails = () => {
               )}
             </Box>
           </Box>
+
+          {/* Procedures */}
+          <Typography sx={commonStyles.sectionTitle}>
+            {t("hospitalDetails.whyChoose")} {hospitalName}
+          </Typography>
+
+          {hospital.procedures.length > 0 ? (
+            <Box sx={styles.cardsGrid}>
+              {hospital.procedures.map((procedure) => (
+                <ProcedureCard
+                  key={procedure.id}
+                  image={procedure.image}
+                  name={isArabic ? procedure.name_ar : procedure.name_en}
+                  description={
+                    isArabic ? procedure.description_ar : procedure.description_en
+                  }
+                />
+              ))}
+            </Box>
+          ) : (
+            <NoDataFound message={t("noData")} />
+          )}
+
+          {/* Doctors */}
+          <Typography sx={commonStyles.sectionTitle}>
+            {t("hospitalDetails.ourDoctors")}
+          </Typography>
+
+          {hospital.doctors.length > 0 ? (
+            <Box sx={styles.cardsGrid}>
+              {hospital.doctors.map((doctor) => (
+                <HospitalDoctorCard
+                  key={doctor.id}
+                  image={doctor.image}
+                  name={isArabic ? doctor.name_ar : doctor.name_en}
+                  specialization={
+                    isArabic ? doctor.specialist_ar : doctor.specialist_en
+                  }
+                />
+              ))}
+            </Box>
+          ) : (
+            <NoDataFound message={t("noData")} />
+          )}
         </Box>
-      </Box>
-      {/* Procedures */}
-      <Box sx={styles.proceduresSection}>
-        <Typography sx={commonStyles.sectionTitle}>
-          {t("hospitalDetails.whyChoose")} {hospitalName}
-        </Typography>
-
-        {hospital.procedures.length > 0 ? (
-          <Box sx={styles.cardsGrid}>
-            {hospital.procedures.map((procedure) => (
-              <ProcedureCard
-                key={procedure.id}
-                image={procedure.image}
-                name={isArabic ? procedure.name_ar : procedure.name_en}
-                description={
-                  isArabic ? procedure.description_ar : procedure.description_en
-                }
-              />
-            ))}
-          </Box>
-        ) : (
-          <NoDataFound message={t("noData")} />
-        )}
-      </Box>
-
-      {/* Doctors */}
-      <Box sx={styles.doctorsSection}>
-        <Typography sx={commonStyles.sectionTitle}>
-          {t("hospitalDetails.ourDoctors")}
-        </Typography>
-
-        {hospital.doctors.length > 0 ? (
-          <Box sx={styles.cardsGrid}>
-            {hospital.doctors.map((doctor) => (
-              <HospitalDoctorCard
-                key={doctor.id}
-                image={doctor.image}
-                name={isArabic ? doctor.name_ar : doctor.name_en}
-                specialization={
-                  isArabic ? doctor.specialist_ar : doctor.specialist_en
-                }
-              />
-            ))}
-          </Box>
-        ) : (
-          <NoDataFound message={t("noData")} />
-        )}
       </Box>
 
       <ContactCTA />

@@ -125,12 +125,12 @@ export const styles: Record<string, SystemStyleObject<Theme>> = {
     borderColor: "primary.main",
   },
   content: {
-    px: spacing.lg,
-    py: 4,
-    maxWidth: "1200px",
+    padding: spacing.base,
+    px: 24,
     width: "100%",
     boxSizing: "border-box",
     overflow: "hidden",
+    backgroundColor: colors.lightBlue,
   },
 
   description: {
@@ -185,12 +185,6 @@ export const styles: Record<string, SystemStyleObject<Theme>> = {
     borderRadius: 2,
   },
 
-  proceduresSection: {
-    px: spacing.base,
-    py: 4,
-    background: colors.lightBlue,
-  },
-
   cardsGrid: {
     display: "grid",
     gridTemplateColumns: {
@@ -203,10 +197,6 @@ export const styles: Record<string, SystemStyleObject<Theme>> = {
     mt: 3,
   },
 
-  doctorsSection: {
-    px: spacing.base,
-    py: 4,
-  },
   governmentLogos: {
     display: "flex",
     alignItems: "center",

@@ -67,9 +67,9 @@ export const styles = {
   },
 
   body: {
-    maxWidth: "1200px",
-    margin: "0 auto",
-    padding: "0 16px",
+    padding: spacing.base,
+    backgroundColor: colors.lightBlue,
+    marginTop: -10,
   },
 
   sectionTitle: {
@@ -79,7 +79,6 @@ export const styles = {
   about: {
     marginBottom: spacing.xl,
     lineHeight: 1.3,
-    padding: "0 16px",
   },
 
   // HTML content styling for rich text editor output
@@ -185,12 +184,6 @@ export const styles = {
     color: colors.primary,
   },
 
-  gallery: {
-    backgroundColor: colors.iceBlue,
-    padding: `${spacing.md} 16px`,
-    margin: 0,
-  },
-
   galleryTitle: {
     marginBottom: spacing.lg,
   },
@@ -220,7 +213,6 @@ export const styles = {
   contentWrapper: {
     maxWidth: "1200px",
     margin: "0 auto",
-    padding: "0 16px",
   },
 
   galleryImage: {
